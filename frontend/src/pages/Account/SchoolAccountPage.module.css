@@ -1,0 +1,47 @@
+.page { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: start; }
+
+.callout { border-color: var(--color-primary-tint); background: var(--color-primary-soft); }
+.calloutBody { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.calloutTitle { font-size: var(--h3-size); letter-spacing: var(--h3-tracking); }
+.calloutText { margin-top: var(--space-2); max-width: 70ch; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.calloutActions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.bill { display: flex; flex-direction: column; margin-bottom: var(--space-3); font-size: var(--text-sm); }
+.billRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.billAmount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.billTotal { border-bottom: 0; font-weight: var(--weight-medium); color: var(--color-text); }
+
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
+.muted { font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+.history { display: flex; flex-direction: column; gap: var(--space-5); }
+.historyItem + .historyItem { padding-top: var(--space-5); border-top: var(--border-width) solid var(--color-border); }
+.historyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+}
+.statusCell { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.reason { font-size: var(--text-xs); color: var(--color-error); }
+
+.modalForm { display: grid; gap: var(--space-4); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .two { grid-template-columns: minmax(0, 1fr); }
+}

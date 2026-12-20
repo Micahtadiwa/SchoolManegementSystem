@@ -1,0 +1,4 @@
+.name { display: flex; flex-direction: column; min-width: 0; }
+.name a { font-weight: var(--weight-medium); color: var(--color-text); }
+.name a:hover { color: var(--color-primary); }
+.muted { font-size: var(--text-xs); color: var(--color-text-secondary); }

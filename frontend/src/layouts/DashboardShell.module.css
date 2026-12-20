@@ -1,0 +1,61 @@
+.shell { min-height: 100vh; background: var(--color-bg); }
+
+.main {
+  min-height: 100vh;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--duration-base) var(--ease);
+}
+.collapsed .main { margin-left: var(--sidebar-w-collapsed); }
+
+.content { flex: 1; padding: var(--space-6) var(--space-6) var(--space-8); }
+.content:focus { outline: none; }
+
+/* Each route remounts this wrapper (keyed by path) so the entrance animation replays. */
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  animation: page-enter var(--duration-page) var(--ease) both;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-overlay);
+  animation: fade var(--duration-base) var(--ease) both;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: var(--z-modal);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.skip:focus { top: var(--space-3); color: var(--color-on-primary); }
+
+@media (max-width: 1100px) {
+  .content { padding: var(--space-5) var(--space-5) var(--space-7); }
+}
+@media (max-width: 900px) {
+  .main,
+  .collapsed .main { margin-left: 0; }
+  .content { padding: var(--space-4) var(--space-4) var(--space-7); }
+}
+
+.banner { max-width: var(--page-max); margin: 0 auto var(--space-5); }
+
+/* Printing (reports, results sheets, report cards): only the page itself. */
+@media print {
+  .shell { background: none; min-height: 0; }
+  .shell > :not(.main), .main > :not(.content), .banner, .backdrop { display: none !important; }
+  .main, .collapsed .main { margin-left: 0; min-height: 0; }
+  .content { padding: 0; }
+  .page { max-width: none; animation: none; }
+}

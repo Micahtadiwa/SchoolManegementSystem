@@ -1,0 +1,6 @@
+.bar { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.bar > * { min-width: 150px; }
+.search { flex: 1 1 240px; }
+.clear { align-self: flex-end; }
+.actions { margin-left: auto; display: flex; gap: var(--space-2); align-items: flex-end; }
+@media (max-width: 600px) { .bar > * { flex: 1 1 100%; } .actions { margin-left: 0; } }

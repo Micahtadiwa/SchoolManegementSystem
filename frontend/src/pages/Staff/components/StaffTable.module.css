@@ -1,0 +1,10 @@
+.person { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text); min-width: 0; }
+.person:hover strong { color: var(--color-primary); }
+.personText { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.personText strong { font-weight: var(--weight-medium); }
+.personText > span { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.link { color: var(--color-text); }
+.link:hover { color: var(--color-primary); }
+.small { font-size: var(--text-xs); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.small:hover { color: var(--color-primary); }
+.muted { color: var(--color-text-secondary); }

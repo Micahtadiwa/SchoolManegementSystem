@@ -1,0 +1,6 @@
+{
+  "watch": ["src", "../packages/shared/src", ".env"],
+  "ext": "js,json",
+  "ignore": ["test/**", "prisma/*.db", "prisma/*.db-journal", "node_modules/**"],
+  "delay": 300
+}

@@ -1,0 +1,9 @@
+.wrap { max-width: var(--page-narrow); margin: var(--space-6) auto 0; }
+
+.code {
+  font-size: var(--stat-size);
+  font-weight: var(--stat-weight);
+  letter-spacing: var(--stat-tracking);
+  line-height: 1;
+  color: var(--color-primary);
+}

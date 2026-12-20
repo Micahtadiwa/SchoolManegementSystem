@@ -1,0 +1,26 @@
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
+  line-height: var(--line-height);
+  animation: note-in var(--duration-base) var(--ease) both;
+}
+@keyframes note-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.icon { flex-shrink: 0; margin-top: 2px; }
+.body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.title { font-weight: var(--weight-semibold); }
+
+.close {
+  display: inline-flex; padding: 2px; border: 0; border-radius: var(--space-1);
+  background: none; color: inherit; cursor: pointer; opacity: 0.7;
+}
+.close:hover { opacity: 1; background: var(--color-hover); }
+
+.success { background: var(--color-success-bg); color: var(--color-success); }
+.error { background: var(--color-error-bg); color: var(--color-error); }
+.info { background: var(--color-info-bg); color: var(--color-info); }
+.warning { background: var(--color-warning-bg); color: var(--color-warning); }

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Theme — the only place colours, fonts, sizes, spacing, radii, shadows and
+   timings are defined. Components (CSS Modules) must use these variables.
+   ========================================================================== */
+:root {
+  /* ---- Surfaces ---- */
+  --color-bg: #fffdfa;                        /* page background */
+  --color-surface: #f5f2ee;                   /* sidebar, cards */
+  --color-raised: #fffdfa;                    /* inputs, menus, items sitting on a surface */
+  --color-nav: rgba(255, 253, 250, 0.72);     /* translucent top bar */
+  --color-overlay: rgba(16, 16, 16, 0.32);    /* modal + mobile menu backdrop */
+  --color-sidebar: #f5f2ee;                   /* sidebar background */
+  --color-header: #fffdfa;                    /* top bar colour (solid) */
+
+  /* Inside the sidebar (it may be much darker or lighter than the page) */
+  --sidebar-text: #101010;
+  --sidebar-text-secondary: #60636b;
+  --sidebar-hover: rgba(16, 16, 16, 0.05);
+  --sidebar-active: #fffdfa;
+  --sidebar-border: rgba(16, 16, 16, 0.12);
+  --sidebar-highlight: #475bff;               /* active menu item marker */
+
+  /* ---- Text ---- */
+  --color-text: #101010;                      /* main text and headings */
+  --color-text-secondary: #60636b;            /* descriptions, labels, meta */
+
+  /* ---- Lines & hover ---- */
+  --color-border: rgba(16, 16, 16, 0.12);
+  --color-border-strong: rgba(16, 16, 16, 0.18);
+  --color-hover: rgba(16, 16, 16, 0.05);
+  --color-track: rgba(16, 16, 16, 0.06);      /* empty part of bars / meters */
+
+  /* ---- Brand ---- */
+  --color-primary: #475bff;
+  --color-primary-hover: #3649e7;
+  --color-primary-pressed: #2335c8;
+  --color-primary-tint: #d1d6ff;
+  --color-primary-soft: rgba(71, 91, 255, 0.08);
+  --color-on-primary: #ffffff;
+  --ring-primary: rgba(71, 91, 255, 0.25);
+
+  --color-accent: #ff6a3d;
+  --color-accent-tint: rgba(255, 106, 61, 0.14);
+  --color-on-accent: #101010;
+
+  /* ---- Status ---- */
+  --color-success: #0f7b3e;
+  --color-success-bg: #dcf5e7;
+  --color-error: #b42318;
+  --color-error-bg: #fbd5d5;
+  --ring-error: rgba(180, 35, 24, 0.25);
+  --color-info: #2335c8;
+  --color-info-bg: #d1d6ff;
+  --color-warning: #101010;
+  --color-warning-bg: var(--color-accent-tint);
+
+  /* Printed documents: always white paper, whatever the theme */
+  --color-paper: #ffffff;
+  --color-ink: #101010;
+  --color-ink-secondary: #5b5e66;
+  --color-paper-line: rgba(16, 16, 16, 0.12);
+
+  /* Text on a school's sign-in background photo (shaded by --login-image-shade) */
+  --login-image-shade: rgba(16, 16, 16, 0.5);
+  --color-on-image: #ffffff;
+  --color-on-image-secondary: rgba(255, 255, 255, 0.82);
+  --color-on-image-border: rgba(255, 255, 255, 0.22);
+  --color-on-image-raised: rgba(255, 255, 255, 0.14);
+
+  --color-selection-bg: #475bff;
+  --color-selection-text: #fffdfa;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --line-height: 1.6;
+  --line-height-tight: 1.15;
+
+  --h1-size: clamp(30px, 3.6vw, 44px);
+  --h1-tracking: -0.03em;
+  --h2-size: 24px;
+  --h2-tracking: -0.025em;
+  --h3-size: 18px;
+  --h3-tracking: -0.015em;
+  --heading-weight: var(--weight-regular);
+
+  --stat-size: clamp(30px, 3.2vw, 40px);
+  --stat-tracking: -0.04em;
+  --stat-weight: var(--weight-light);
+
+  --eyebrow-tracking: 0.06em;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---- Shapes ---- */
+  --radius-control: 8px;  /* buttons, inputs, menu items */
+  --radius-card: 12px;    /* cards, panels, menus */
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --ring-width: 3px;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 2px rgba(16, 16, 16, 0.04);
+  --shadow-lift: 0 18px 40px -24px rgba(16, 16, 16, 0.25);
+  --shadow-nav: 0 4px 16px rgba(16, 16, 16, 0.06);
+  --shadow-menu: 0 18px 40px -16px rgba(16, 16, 16, 0.28);
+  --shadow-modal: 0 32px 64px -24px rgba(16, 16, 16, 0.35);
+  --blur-nav: 14px;
+
+  /* ---- Layout ---- */
+  --topbar-h: 64px;
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 76px;
+  --page-max: 1240px;
+  --page-narrow: 760px;
+
+  /* Charts */
+  --chart-h: 180px;
+  --chart-bar-max-w: 28px;
+  --chart-bar-min-h: 3px;
+  --chart-bar-radius: 4px;
+  --control-h: 42px;
+  --control-h-sm: 34px;
+
+  /* ---- Layers ---- */
+  --z-sidebar: 30;
+  --z-topbar: 40;
+  --z-dropdown: 50;
+  --z-overlay: 60;
+  --z-modal: 70;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.25s;
+  --duration-page: 0.5s;
+  --page-enter-distance: 10px;
+
+  color-scheme: light;
+}
+
+/* A school's branding (colours, theme, font) overrides these variables at
+   runtime: see context/BrandingContext.jsx and computeThemeVars in
+   packages/shared/src/branding.js. The platform console always uses the
+   values above. */

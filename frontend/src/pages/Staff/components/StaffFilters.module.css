@@ -1,0 +1,8 @@
+.toolbar {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.searchRow { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.search { flex: 1 1 320px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-2); align-items: center; }

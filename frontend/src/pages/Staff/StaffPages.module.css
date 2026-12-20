@@ -1,0 +1,15 @@
+.state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--space-4); }
+.muted { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.subjectRow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.subjectRow:last-child { border-bottom: 0; }
+.subjectList { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow-y: auto; }
+.subjectName { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-sm); }
+.subjectName span { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.inactive { opacity: 0.6; }
+.num { font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }

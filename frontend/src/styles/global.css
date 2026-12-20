@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Base styles only. Component styles live next to each component as
+   *.module.css. Uses variables from theme.css — no raw colours here.
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+}
+body { margin: 0; min-height: 100vh; background: var(--color-bg); }
+
+::selection { background: var(--color-selection-bg); color: var(--color-selection-text); }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--heading-weight);
+  line-height: var(--line-height-tight);
+}
+h1 { font-size: var(--h1-size); letter-spacing: var(--h1-tracking); }
+h2 { font-size: var(--h2-size); letter-spacing: var(--h2-tracking); }
+h3 { font-size: var(--h3-size); letter-spacing: var(--h3-tracking); }
+p { margin: 0; }
+strong { font-weight: var(--weight-semibold); }
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-hover); }
+button { font: inherit; }
+img, svg { display: block; }
+code {
+  font-family: var(--font-mono); font-size: 0.9em;
+  background: var(--color-hover); padding: 1px var(--space-1); border-radius: var(--space-1);
+}
+table { border-collapse: collapse; }
+
+:focus-visible { outline: none; box-shadow: 0 0 0 var(--ring-width) var(--ring-primary); border-radius: var(--radius-control); }
+
+/* Visually hidden but available to screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Page entrance */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(var(--page-enter-distance)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Anything marked noPrint (filters, toolbars) stays off paper. */
+@media print {
+  .noPrint { display: none !important; }
+}

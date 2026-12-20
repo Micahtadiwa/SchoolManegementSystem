@@ -1,0 +1,26 @@
+{
+  "name": "school-management-system",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,magenta \"npm run dev -w @smc/api\" \"npm run dev -w @smc/web\"",
+    "db:setup": "npm run db:deploy -w @smc/api && npm run db:seed -w @smc/api",
+    "test": "npm test -w @smc/api",
+    "build": "npm run build -w @smc/web",
+    "db:migrate": "npm run db:migrate -w @smc/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "bcrypt@6.0.0": true
+  }
+}

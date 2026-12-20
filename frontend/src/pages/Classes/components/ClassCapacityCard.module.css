@@ -1,0 +1,18 @@
+.barWrap { display: flex; align-items: center; gap: var(--space-2); min-width: 140px; }
+.track { flex: 1; height: 8px; border-radius: var(--radius-pill); background: var(--color-raised); border: var(--border-width) solid var(--color-border); overflow: hidden; }
+.compact .track { height: 6px; }
+.fill { height: 100%; border-radius: inherit; background: var(--color-primary); transition: width var(--duration-fast) var(--ease); }
+.ok { background: var(--color-success); }
+.near { background: var(--color-accent); }
+.full { background: var(--color-error); }
+.none { background: var(--color-border); }
+.label { font-size: var(--text-sm); white-space: nowrap; }
+.num { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-text-secondary); font-size: var(--text-sm); }
+.card { display: flex; flex-direction: column; gap: var(--space-3); }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.figures > div { display: flex; flex-direction: column; }
+.big { font-size: var(--h2-size); font-weight: var(--heading-weight); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.state { font-size: var(--text-sm); color: var(--color-text-secondary); margin: 0; }
+.fullText { color: var(--color-error); }
+.nearText { color: var(--color-text); }

@@ -1,0 +1,40 @@
+/* The row and, when it overflows, a scroll button on each side of it. */
+.wrap { display: flex; align-items: stretch; min-width: 0; }
+.nav { flex: 1; min-width: 0; scroll-behavior: smooth; }
+
+.arrow {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+  border: 0;
+  /* Continue the row's bottom line under the buttons. */
+  border-bottom: var(--border-width) solid var(--color-border);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.left { padding-right: var(--space-1); }
+.right { padding-left: var(--space-1); }
+.arrow svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  transition: background var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
+}
+.arrow:hover:not(:disabled) { color: var(--color-text); }
+.arrow:hover:not(:disabled) svg { background: var(--color-hover); }
+.arrow:focus-visible { outline: none; }
+.arrow:focus-visible svg { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.arrow:disabled { cursor: default; opacity: 0.35; }
+
+/* Larger screens get the buttons once the links don't fit; phones swipe the row. */
+@media (min-width: 641px) {
+  .overflowing .arrow { display: flex; }
+}
+@media print { .arrow { display: none; } }

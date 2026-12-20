@@ -1,0 +1,62 @@
+/* Print-ready A4 report card. Paper colours stay light in dark mode (--color-paper / --color-ink). */
+.wrap { display: flex; flex-direction: column; gap: var(--space-4); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.toolbarActions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.modalStack { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.paper {
+  width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto; padding: 14mm 14mm 10mm;
+  display: flex; flex-direction: column; gap: 5mm;
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-lift); border-radius: var(--radius-card);
+  font-size: 10.5pt; line-height: 1.4;
+}
+.head { display: flex; align-items: center; gap: 5mm; }
+.headText { display: flex; flex-direction: column; gap: 1mm; min-width: 0; }
+.school { margin: 0; font-size: 18pt; line-height: 1.15; color: var(--doc-primary); }
+.motto { margin: 0; font-style: italic; color: var(--color-ink-secondary); }
+.contacts { margin: 0; font-size: 8.5pt; color: var(--color-ink-secondary); }
+.band { padding: 2mm 4mm; border-radius: 2mm; background: var(--doc-primary); color: var(--doc-on-primary); font-weight: var(--weight-semibold); letter-spacing: 0.02em; text-transform: uppercase; font-size: 9.5pt; }
+
+.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm 5mm; }
+.facts div { display: flex; flex-direction: column; border-bottom: 1px solid var(--color-paper-line); padding-bottom: 1mm; }
+.facts dt { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); }
+.facts dd { margin: 0; font-weight: var(--weight-medium); }
+
+.incomplete { margin: 0; padding: 2mm 3mm; border: 1px solid var(--color-error); border-radius: 2mm; color: var(--color-error); font-size: 9.5pt; }
+
+.marks { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.marks th, .marks td { padding: 1.6mm 2mm; border-bottom: 1px solid var(--color-paper-line); text-align: center; }
+.marks th:first-child, .marks td:first-child, .marks th:last-child, .marks td:last-child { text-align: left; }
+.marks thead th { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); border-bottom: 1.5px solid var(--color-ink); }
+.missing { color: var(--color-error); }
+
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
+.summary div { display: flex; flex-direction: column; padding: 2.5mm 3mm; border: 1px solid var(--color-paper-line); border-radius: 2mm; }
+.summary span { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); }
+.summary strong { font-size: 15pt; color: var(--doc-primary); font-variant-numeric: tabular-nums; }
+.summary small { color: var(--color-ink-secondary); }
+
+.comments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; }
+.comments div { display: flex; flex-direction: column; gap: 1.5mm; }
+.comments h2 { margin: 0; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); }
+.comments p { margin: 0; min-height: 18mm; white-space: pre-wrap; }
+.blank { display: block; height: 14mm; border-bottom: 1px dotted var(--color-paper-line); }
+.sign { margin-top: auto; padding-top: 6mm; border-top: 1px solid var(--color-ink); font-size: 8.5pt; color: var(--color-ink-secondary); max-width: 70mm; }
+
+.scale { margin: 0; font-size: 8pt; color: var(--color-ink-secondary); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; color: var(--color-ink-secondary); border-top: 1px solid var(--color-paper-line); padding-top: 2mm; }
+
+@media (max-width: 700px) {
+  .paper { padding: var(--space-4); min-height: 0; font-size: var(--text-sm); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comments, .summary { grid-template-columns: 1fr; }
+  .marks { font-size: var(--text-xs); }
+}
+
+/* Only the paper prints: the app shell hides itself (DashboardShell print styles), the toolbar here. */
+@media print {
+  @page { size: A4; margin: 0; }
+  .toolbar, .screenOnly { display: none !important; }
+  .paper { box-shadow: none; border-radius: 0; max-width: none; width: 210mm; min-height: 297mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :global(body) { background: #fff; }
+}

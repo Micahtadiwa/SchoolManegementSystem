@@ -1,0 +1,49 @@
+/* Page-level layout shared by the Timetable pages. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-4); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.filters { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.filters > * { min-width: 160px; flex: 0 1 220px; }
+.actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.muted { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.small { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.num { font-variant-numeric: tabular-nums; }
+.cellMain { display: flex; flex-direction: column; min-width: 0; }
+.badges { display: inline-flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
+.inlineList { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+.quickLink { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); color: var(--color-text); }
+.quickLink:hover { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+.quickLink svg { flex: none; color: var(--color-primary); margin-top: 2px; }
+.quickLink strong { display: block; font-size: var(--text-sm); }
+.quickLink span { font-size: var(--text-xs); color: var(--color-text-secondary); }
+
+/* Day bars on the dashboard (count always written next to the bar). */
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.bars li { display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.track { height: 10px; border-radius: 4px; background: var(--color-raised); border: var(--border-width) solid var(--color-border); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--color-primary); }
+.barValue { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); }
+
+/* Period editor */
+.periodRow { display: grid; grid-template-columns: minmax(120px, 1.4fr) 70px 140px 104px 104px 88px 40px; gap: var(--space-2); align-items: center; }
+.periodHead { font-size: var(--text-xs); color: var(--color-text-secondary); font-weight: var(--weight-medium); }
+.field {
+  width: 100%; padding: var(--space-1) var(--space-2); font: inherit; font-size: var(--text-sm);
+  border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-control); background: var(--color-raised); color: var(--color-text);
+}
+.field:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.field[aria-invalid='true'] { border-color: var(--color-error); }
+.rowError { display: block; color: var(--color-error); font-size: var(--text-xs); grid-column: 1 / -1; }
+.days { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.printAll { display: flex; flex-direction: column; gap: var(--space-6); }
+
+@media (max-width: 1000px) { .grid2 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .periodRow { grid-template-columns: 1fr 1fr; }
+  .periodHead { display: none; }
+}
+@media print {
+  .filters, .noPrint { display: none !important; }
+}

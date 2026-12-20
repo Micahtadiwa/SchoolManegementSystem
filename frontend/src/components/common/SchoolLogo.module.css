@@ -1,0 +1,2 @@
+.logo { flex-shrink: 0; object-fit: contain; border-radius: var(--radius-control); }
+.custom { background: var(--color-raised); border: var(--border-width) solid var(--color-border); }

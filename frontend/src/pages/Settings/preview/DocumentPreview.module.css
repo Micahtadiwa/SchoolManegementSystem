@@ -1,0 +1,71 @@
+/* Documents print on white paper, whatever the app's theme. */
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  aspect-ratio: 1 / 1.3;
+  padding: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--space-1);
+  box-shadow: var(--shadow-lift);
+}
+
+.header { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--doc-accent); }
+.school { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.schoolName { font-size: var(--text-sm); color: var(--doc-primary); }
+.motto { font-style: italic; color: var(--color-ink-secondary); }
+.contacts { color: var(--color-ink-secondary); overflow-wrap: anywhere; }
+
+.titleBar {
+  padding: var(--space-1) var(--space-2);
+  border-radius: 2px;
+  background: var(--doc-primary);
+  color: var(--doc-on-primary);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--eyebrow-tracking);
+}
+
+.body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); }
+.line { display: block; height: 6px; border-radius: var(--radius-pill); background: var(--color-paper-line); }
+.table { width: 100%; border-collapse: collapse; }
+.table td { padding: var(--space-1) 0; border-bottom: var(--border-width) solid var(--color-paper-line); }
+.table td + td { text-align: right; }
+
+.footer { display: flex; flex-direction: column; gap: var(--space-2); }
+.signature { display: flex; flex-direction: column; gap: 1px; width: 50%; }
+.signLine { height: var(--border-width); margin-bottom: var(--space-1); background: var(--color-ink); }
+.muted { color: var(--color-ink-secondary); }
+.footerText { padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-paper-line); text-align: center; color: var(--color-ink-secondary); }
+
+/* ---- ID card ---- */
+.idWrap { display: grid; place-items: center; padding: var(--space-5) 0; }
+.idCard {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1.586;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-lift);
+}
+.idTop { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--doc-primary); color: var(--doc-on-primary); }
+.idSchool { display: flex; flex-direction: column; min-width: 0; }
+.idSchool span { opacity: 0.85; font-style: italic; }
+.idBody { flex: 1; display: flex; gap: var(--space-3); padding: var(--space-3); }
+.photo { width: 56px; flex-shrink: 0; border-radius: var(--space-1); background: var(--color-paper-line); }
+.idFields { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.idFields b { font-weight: var(--weight-medium); color: var(--color-ink-secondary); margin-right: var(--space-1); }
+.idTitle { font-weight: var(--weight-semibold); color: var(--doc-primary); text-transform: uppercase; letter-spacing: var(--eyebrow-tracking); margin-bottom: var(--space-1); }
+.idFoot { padding: var(--space-1) var(--space-3); border-top: 2px solid var(--doc-accent); color: var(--color-ink-secondary); }
+.short { width: 40%; } .long { width: 85%; } .half { width: 60%; }

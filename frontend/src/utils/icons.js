@@ -1,0 +1,55 @@
+// Maps the icon names used in @smc/shared MODULES (and elsewhere) to Lucide components.
+import {
+  Award,
+  Building2,
+  Contact,
+  CreditCard,
+  FileCheck2,
+  Layers,
+  Receipt,
+  ShieldCheck,
+  CalendarDays,
+  ChartColumn,
+  ChartNoAxesCombined,
+  Circle,
+  ClipboardCheck,
+  FilePenLine,
+  GraduationCap,
+  KeyRound,
+  UserCog,
+  LayoutDashboard,
+  Megaphone,
+  School,
+  Settings,
+  Users,
+  Wallet,
+} from 'lucide-react';
+
+const ICONS = {
+  'layout-dashboard': LayoutDashboard,
+  'graduation-cap': GraduationCap,
+  users: Users,
+  school: School,
+  'clipboard-check': ClipboardCheck,
+  'file-pen-line': FilePenLine,
+  'chart-no-axes-combined': ChartNoAxesCombined,
+  award: Award,
+  'calendar-days': CalendarDays,
+  wallet: Wallet,
+  'chart-column': ChartColumn,
+  megaphone: Megaphone,
+  'key-round': KeyRound,
+  'user-cog': UserCog,
+  settings: Settings,
+  contact: Contact,
+  'credit-card': CreditCard,
+  building: Building2,
+  'file-check': FileCheck2,
+  layers: Layers,
+  receipt: Receipt,
+  shield: ShieldCheck,
+};
+
+export function getIcon(name) {
+  return ICONS[name] ?? Circle;
+}

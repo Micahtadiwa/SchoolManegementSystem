@@ -1,0 +1,162 @@
+/* Shared styles for dashboard sections. */
+
+.muted { color: var(--color-text-secondary); font-size: var(--text-sm); }
+
+/* ---- Stats ---- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ---- People / meta text ---- */
+.person { display: inline-flex; align-items: center; gap: var(--space-3); }
+.personName { display: block; font-weight: var(--weight-medium); color: var(--color-text); }
+.personMeta { display: block; font-size: var(--text-xs); color: var(--color-text-secondary); font-weight: var(--weight-regular); }
+.amount { font-weight: var(--weight-medium); color: var(--color-text); }
+
+/* ---- Lists ---- */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.list > li { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--color-border); }
+.list > li:first-child { padding-top: 0; }
+.list > li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+/* ---- Timeline ---- */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  width: var(--border-width);
+  background: var(--color-border);
+}
+.timelineItem { position: relative; display: flex; gap: var(--space-3); padding: var(--space-2) 0; }
+.timelineIcon {
+  position: relative;
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 31px; height: 31px; border-radius: var(--radius-pill);
+  background: var(--color-raised); color: var(--color-primary);
+  border: var(--border-width) solid var(--color-border);
+}
+.timelineText { display: flex; flex-direction: column; gap: 1px; padding-top: 4px; font-size: var(--text-sm); min-width: 0; }
+
+/* ---- Attendance ---- */
+.attendance { display: flex; flex-direction: column; gap: var(--space-5); }
+.attendanceHead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.bigStat {
+  display: block;
+  font-size: var(--stat-size);
+  font-weight: var(--stat-weight);
+  letter-spacing: var(--stat-tracking);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.bigStatLabel { display: block; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+.breakdown { display: flex; gap: var(--space-5); margin: 0; }
+.breakdown div { display: flex; flex-direction: column; }
+.breakdown dt { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.breakdown dd { margin: 0; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+
+.chart {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-3);
+  height: 180px;
+  padding-top: var(--space-4);
+  margin-left: 36px;
+  border-bottom: var(--border-width) solid var(--color-border-strong);
+}
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: var(--border-width) dashed var(--color-border);
+  pointer-events: none;
+}
+.gridline span {
+  position: absolute;
+  left: -36px;
+  top: -8px;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+.barCol { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.barTrack { position: relative; flex: 1; width: 100%; max-width: 44px; display: flex; align-items: flex-end; }
+.bar {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--color-primary-tint);
+  cursor: default;
+  transition: background-color var(--duration-fast);
+}
+.barToday { background: var(--color-primary); }
+.bar:hover, .bar:focus-visible { background: var(--color-primary-hover); box-shadow: none; }
+.barLabel {
+  position: absolute;
+  bottom: calc(var(--space-6) * -1 + var(--space-1));
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+.barLabelToday { color: var(--color-text); font-weight: var(--weight-medium); }
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+}
+.bar:hover .tooltip, .bar:focus-visible .tooltip { opacity: 1; transform: translate(-50%, 0); }
+
+/* leave room for day labels under the chart */
+.attendance .chart { margin-bottom: var(--space-5); }
+
+/* ---- Exams ---- */
+.examItem { display: flex; align-items: center; gap: var(--space-3); }
+.dateChip {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 48px; height: 52px; border-radius: var(--radius-control);
+  background: var(--color-raised); border: var(--border-width) solid var(--color-border);
+  line-height: 1.1;
+}
+.dateMonth { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: var(--eyebrow-tracking); color: var(--color-text-secondary); font-weight: var(--weight-semibold); }
+.dateDay { font-size: var(--text-lg); font-weight: var(--weight-medium); }
+.examText { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: var(--text-sm); }
+.examClass { color: var(--color-text-secondary); font-weight: var(--weight-regular); }
+.examMeta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.examMeta span { display: inline-flex; align-items: center; gap: var(--space-1); }
+
+/* ---- Notices ---- */
+.notice { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.noticeHead { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); width: 100%; font-size: var(--text-sm); }
+.noticeHead .personMeta { flex-shrink: 0; }
+.pin { display: inline; margin-right: var(--space-1); color: var(--color-accent); vertical-align: -1px; }
+.noticeBody { font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+/* ---- Fee collection ---- */
+.fees { display: flex; flex-direction: column; gap: var(--space-4); }
+.meter { position: relative; height: 10px; border-radius: var(--radius-pill); background: var(--color-track); overflow: hidden; }
+.meterFill { position: absolute; inset: 0 auto 0 0; border-radius: var(--radius-pill); background: var(--color-primary); }
+.fees .breakdown { flex-wrap: wrap; }
+.noticeTags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.personName a { color: inherit; }
+.personName a:hover { color: var(--color-primary); text-decoration: underline; }
+a.personMeta:hover { color: var(--color-primary); text-decoration: underline; }

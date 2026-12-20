@@ -1,0 +1,26 @@
+.card {
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+.inactive { opacity: 0.72; }
+.top { display: flex; gap: var(--space-3); align-items: flex-start; }
+.icon {
+  display: grid; place-items: center; flex: none;
+  width: 38px; height: 38px;
+  border-radius: var(--radius-control);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.titles { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.name { font-size: var(--text-base); font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.badges { display: flex; gap: var(--space-1); flex-wrap: wrap; }
+.description { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.facts { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); margin: 0; }
+.facts div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.facts dt { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.facts dd { margin: 0; font-size: var(--text-sm); font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.muted { color: var(--color-text-secondary); font-weight: var(--weight-regular); }
+.actions { display: flex; gap: var(--space-1); flex-wrap: wrap; margin-top: auto; padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border); }

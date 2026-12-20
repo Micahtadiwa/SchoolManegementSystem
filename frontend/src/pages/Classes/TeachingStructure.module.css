@@ -1,0 +1,12 @@
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--space-3); margin: 0; }
+.summary div { padding: var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-raised); }
+.summary dt { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.summary dd { margin: var(--space-1) 0 0; font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--color-text); }
+.flag { border-color: var(--color-accent) !important; }
+
+.classes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: var(--space-4); align-items: start; }
+.classTeacher { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: var(--border-width) solid var(--color-border); background: var(--color-primary-soft); }
+.ctText { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: var(--text-sm); }
+.warn { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-warning); font-weight: var(--weight-medium); }
+.tag { margin-left: var(--space-2); padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-primary-soft); color: var(--color-primary); font-size: var(--text-xs); }
+.cardFoot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-top: var(--border-width) solid var(--color-border); }

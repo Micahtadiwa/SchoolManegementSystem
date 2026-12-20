@@ -1,0 +1,79 @@
+.perCurrency { display: inline-flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-text-secondary); font-size: var(--text-xs); }
+
+/* Amount field */
+.amount { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.amountLabel, .pickedLabel { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); }
+.amountBox {
+  display: flex; align-items: center; min-height: 40px; border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control); background: var(--color-raised); overflow: hidden;
+}
+.amountBox:focus-within { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.amountError { border-color: var(--color-error); }
+.currency { align-self: stretch; display: inline-flex; align-items: center; padding: 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-surface); border-right: var(--border-width) solid var(--color-border); }
+.amountBox input { flex: 1; min-width: 0; padding: var(--space-2); font: inherit; font-variant-numeric: tabular-nums; text-align: right; border: 0; background: none; color: var(--color-text); }
+.amountBox input:focus { outline: none; }
+.hint { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.errorText { font-size: var(--text-xs); color: var(--color-error); }
+
+/* Student picker */
+.picker { position: relative; display: flex; flex-direction: column; gap: var(--space-1); }
+.searchBox { display: flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-control); background: var(--color-raised); color: var(--color-text-secondary); }
+.searchBox:focus-within { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.searchBox input { flex: 1; min-width: 0; font: inherit; border: 0; background: none; color: var(--color-text); padding: var(--space-2) 0; }
+.searchBox input:focus { outline: none; }
+.results {
+  position: absolute; z-index: 20; top: 100%; left: 0; right: 0; margin: var(--space-1) 0 0; padding: var(--space-1); list-style: none;
+  background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); box-shadow: var(--shadow-menu); max-height: 320px; overflow-y: auto;
+}
+.results li > button { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: var(--space-2); font: inherit; text-align: left; border: 0; background: none; color: var(--color-text); border-radius: var(--radius-control); cursor: pointer; }
+.results li > button:hover, .results li > button:focus-visible { background: var(--color-hover); outline: none; }
+.results li.muted { padding: var(--space-2); }
+.picked { display: flex; flex-direction: column; gap: var(--space-1); }
+.pickedBox { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 40px; padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface); }
+.clear { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: var(--radius-control); background: none; color: var(--color-text-secondary); cursor: pointer; }
+.clear:hover { background: var(--color-hover); color: var(--color-text); }
+
+/* Printable fee documents (A4 portrait). Paper colours stay light in dark mode. */
+.paper {
+  width: 100%; max-width: 210mm; margin: 0 auto; padding: 12mm 14mm;
+  display: flex; flex-direction: column; gap: 5mm;
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-lift); border-radius: var(--radius-card);
+  font-size: 10pt; line-height: 1.4;
+}
+.docHead { display: flex; align-items: center; gap: 5mm; }
+.docHeadText { display: flex; flex-direction: column; gap: 1mm; min-width: 0; }
+.docSchool { margin: 0; font-size: 17pt; line-height: 1.15; color: var(--doc-primary); }
+.docMotto { margin: 0; font-style: italic; color: var(--color-ink-secondary); }
+.docContacts { margin: 0; font-size: 8.5pt; color: var(--color-ink-secondary); }
+.docBand { display: flex; justify-content: space-between; gap: 4mm; padding: 2mm 4mm; border-radius: 2mm; background: var(--doc-primary); color: var(--doc-on-primary); font-weight: var(--weight-semibold); letter-spacing: 0.02em; text-transform: uppercase; font-size: 9.5pt; }
+.facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm 5mm; }
+.facts div { display: flex; flex-direction: column; border-bottom: 1px solid var(--color-paper-line); padding-bottom: 1mm; min-width: 0; }
+.facts dt { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); }
+.facts dd { margin: 0; font-weight: var(--weight-medium); overflow-wrap: anywhere; }
+.lines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lines th, .lines td { padding: 1.6mm 2mm; border-bottom: 1px solid var(--color-paper-line); text-align: left; vertical-align: top; }
+.lines thead th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); border-bottom: 1.5px solid var(--color-ink); }
+.lines .num { text-align: right; white-space: nowrap; }
+.lines tfoot td { font-weight: var(--weight-semibold); border-bottom: 0; }
+.lines tfoot tr:first-child td { border-top: 1.5px solid var(--color-ink); }
+.lines .strong td { font-size: 11pt; color: var(--doc-primary); }
+.lines .sub { display: block; font-size: 8pt; color: var(--color-ink-secondary); }
+.stamp { align-self: flex-start; padding: 1.5mm 4mm; border: 2px solid var(--color-error); color: var(--color-error); border-radius: 2mm; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; transform: rotate(-3deg); }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
+.summary div { display: flex; flex-direction: column; padding: 2.5mm 3mm; border: 1px solid var(--color-paper-line); border-radius: 2mm; }
+.summary span { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-secondary); }
+.summary strong { font-size: 14pt; color: var(--doc-primary); font-variant-numeric: tabular-nums; }
+.note { margin: 0; font-size: 9pt; color: var(--color-ink-secondary); white-space: pre-wrap; }
+.sign { margin-top: 8mm; padding-top: 2mm; border-top: 1px solid var(--color-ink); font-size: 8.5pt; color: var(--color-ink-secondary); max-width: 70mm; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; color: var(--color-ink-secondary); border-top: 1px solid var(--color-paper-line); padding-top: 2mm; }
+
+@media (max-width: 700px) {
+  .paper { padding: var(--space-4); font-size: var(--text-sm); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 10mm; }
+  .paper { box-shadow: none; border-radius: 0; max-width: none; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

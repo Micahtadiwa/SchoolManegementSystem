@@ -1,0 +1,4 @@
+.person { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.figures > div { display: flex; flex-direction: column; }
+.big { font-size: var(--h2-size); font-weight: var(--heading-weight); font-variant-numeric: tabular-nums; line-height: 1.1; }

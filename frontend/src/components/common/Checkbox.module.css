@@ -1,0 +1,21 @@
+.wrap { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; user-select: none; }
+
+.input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; cursor: pointer; }
+
+.box {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 5px;
+  background: var(--color-raised);
+  color: transparent;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+.wrap:hover .box { border-color: var(--color-text-secondary); }
+.input:checked + .box { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+.input:focus-visible + .box { box-shadow: 0 0 0 var(--ring-width) var(--ring-primary); }
+
+.label { font-size: var(--text-sm); color: var(--color-text); }

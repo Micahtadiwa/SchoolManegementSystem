@@ -1,0 +1,53 @@
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+
+.label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); }
+.required { color: var(--color-error); }
+
+.control { position: relative; display: flex; align-items: center; }
+
+.input {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background: var(--color-raised);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+.input::placeholder { color: var(--color-text-secondary); opacity: 0.75; }
+.input:hover:not(:disabled) { border-color: var(--color-text-secondary); }
+.input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 var(--ring-width) var(--ring-primary); }
+.input:disabled { background: var(--color-surface); color: var(--color-text-secondary); cursor: not-allowed; }
+textarea.input { resize: vertical; min-height: 96px; line-height: var(--line-height); }
+
+.withIcon { padding-left: calc(var(--space-3) + 17px + var(--space-2)); }
+.withToggle { padding-right: calc(var(--control-h) + var(--space-1)); }
+
+.leadingIcon { position: absolute; left: var(--space-3); color: var(--color-text-secondary); pointer-events: none; }
+
+.toggle {
+  position: absolute;
+  right: var(--space-1);
+  display: inline-grid;
+  place-items: center;
+  width: calc(var(--control-h) - var(--space-2));
+  height: calc(var(--control-h) - var(--space-2));
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.toggle:hover { background: var(--color-hover); color: var(--color-text); }
+
+.hasError .input,
+.hasError .input:hover { border-color: var(--color-error); }
+.hasError .input,
+.hasError .input:focus { box-shadow: 0 0 0 var(--ring-width) var(--ring-error); border-color: var(--color-error); }
+
+.error { font-size: var(--text-sm); color: var(--color-error); }
+.hint { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.disabled .label { color: var(--color-text-secondary); }

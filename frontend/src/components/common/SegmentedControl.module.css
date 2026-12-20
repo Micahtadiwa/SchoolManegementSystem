@@ -1,0 +1,35 @@
+.field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text); }
+
+.group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--control-h) - 8px);
+  padding: 0 var(--space-3);
+  border-radius: calc(var(--radius-control) - 2px);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+.option:hover { color: var(--color-text); }
+.selected { background: var(--color-raised); color: var(--color-text); font-weight: var(--weight-medium); box-shadow: var(--shadow-sm), inset 0 0 0 var(--border-width) var(--color-border); }
+.option:focus-within { box-shadow: 0 0 0 var(--ring-width) var(--ring-primary); }
+
+.input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+.sm .option { min-height: calc(var(--control-h-sm) - 8px); padding: 0 var(--space-2); font-size: var(--text-xs); }

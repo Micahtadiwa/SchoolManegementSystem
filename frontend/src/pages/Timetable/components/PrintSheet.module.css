@@ -1,0 +1,17 @@
+.sheet { display: flex; flex-direction: column; gap: var(--space-3); }
+.head { display: none; align-items: center; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--color-ink); }
+.headText { display: flex; flex-direction: column; min-width: 0; }
+.school { font-size: var(--text-lg); }
+.meta { font-size: var(--text-xs); color: var(--color-ink-secondary); }
+.owner { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.owner strong { font-size: var(--text-lg); }
+.owner span { font-size: var(--text-xs); color: var(--color-ink-secondary); }
+.foot { display: none; justify-content: space-between; font-size: 8pt; color: var(--color-ink-secondary); }
+
+/* The header and footer appear only on paper; on screen the page title says the same. */
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  .sheet { color: var(--color-ink); background: var(--color-paper); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .head, .foot { display: flex; }
+  .sheet[data-break='true'] { break-after: page; }
+}

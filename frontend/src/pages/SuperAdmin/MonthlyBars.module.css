@@ -1,0 +1,85 @@
+.figure { position: relative; margin: 0; padding-bottom: var(--space-5); }
+
+/* Shown over the empty plot when every month is zero. */
+.empty {
+  position: absolute;
+  inset: 0 0 var(--space-5);
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.plot {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  height: var(--chart-h);
+  padding-top: var(--space-6); /* room for the value label */
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+.col:focus-visible { outline: var(--ring-width) solid var(--ring-primary); outline-offset: 2px; border-radius: var(--radius-control); }
+
+.track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: min(var(--chart-bar-max-w), 70%);
+  background: var(--color-primary);
+  border-radius: var(--chart-bar-radius) var(--chart-bar-radius) 0 0;
+  transition: background var(--duration-fast) var(--ease);
+}
+.barActive { background: var(--color-primary-hover); }
+
+.axisLabel {
+  position: absolute;
+  bottom: calc(-1 * var(--space-5));
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.tip {
+  position: absolute;
+  top: calc(-1 * var(--space-6));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+.tip strong { font-size: var(--text-sm); color: var(--color-text); font-variant-numeric: tabular-nums; }
+
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,25 @@
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.buttons { display: flex; justify-content: flex-end; gap: var(--space-2); }
+.muted { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.error { font-size: var(--text-sm); color: var(--color-error); }
+.filePick { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+.docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.doc {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+.doc:last-child { border-bottom: 0; }
+.docIcon {
+  display: grid; place-items: center; flex: none;
+  width: 38px; height: 38px;
+  border-radius: var(--radius-control);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+.docText { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.docText span { font-size: var(--text-xs); color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.docTitle { font-weight: var(--weight-medium); color: var(--color-text); }
+.docTitle:hover { color: var(--color-primary); }
+.docActions { display: flex; gap: var(--space-1); flex: none; }

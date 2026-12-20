@@ -1,0 +1,68 @@
+/* Page-level layout shared by the Fees pages. */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-4); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-4); align-items: start; }
+.half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.tight { display: flex; flex-direction: column; gap: var(--space-2); }
+.filters { display: flex; align-items: flex-end; gap: var(--space-3); flex-wrap: wrap; }
+.filters > * { min-width: 150px; flex: 0 1 200px; }
+.filters > .grow { flex: 1 1 240px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); align-items: start; }
+.actions { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.end { justify-content: flex-end; }
+.muted { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.small { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strong { font-weight: var(--weight-semibold); }
+.danger { color: var(--color-error); }
+.ok { color: var(--color-success); }
+.cellMain { display: flex; flex-direction: column; min-width: 0; }
+.link { color: var(--color-primary); font-weight: var(--weight-medium); }
+.link:hover { text-decoration: underline; }
+.inlineList { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-top: var(--border-width) solid var(--color-border); }
+
+/* Money cards per currency */
+.money { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); }
+.moneyCard { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.moneyCard span { font-size: var(--text-xs); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: var(--eyebrow-tracking); }
+.moneyCard strong { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.moneyCard small { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.currencyHead { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; font-size: var(--text-base); }
+
+/* Editable lines (fee structure, manual invoice) */
+.lineRow { display: grid; grid-template-columns: minmax(160px, 2fr) minmax(120px, 1fr) auto 40px; gap: var(--space-2); align-items: end; }
+.lineHead { font-size: var(--text-xs); color: var(--color-text-secondary); font-weight: var(--weight-medium); }
+.total { display: flex; justify-content: space-between; align-items: baseline; padding: var(--space-3) 0 0; border-top: var(--border-width) solid var(--color-border); font-size: var(--text-base); }
+.total strong { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+
+/* Payment allocation */
+.allocTable { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.allocTable th, .allocTable td { padding: var(--space-2); border-bottom: var(--border-width) solid var(--color-border); text-align: left; vertical-align: middle; }
+.allocTable th { font-size: var(--text-xs); color: var(--color-text-secondary); font-weight: var(--weight-medium); }
+.allocTable .right { text-align: right; }
+.allocInput { width: 120px; margin-left: auto; }
+
+/* Bars (collections) */
+.bars { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.bars li { display: grid; grid-template-columns: minmax(80px, 140px) minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.track { height: 10px; border-radius: 4px; background: var(--color-raised); border: var(--border-width) solid var(--color-border); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--color-primary); }
+.barValue { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-text-secondary); white-space: nowrap; }
+
+.childTabs { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+
+@media (max-width: 1000px) { .grid2, .half { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .lineRow { grid-template-columns: 1fr 1fr; }
+  .lineHead { display: none; }
+  .allocInput { width: 100px; }
+}
+@media print {
+  .filters, .noPrint, .pager { display: none !important; }
+}
+
+.chipRemove { display: inline-grid; place-items: center; margin-left: var(--space-1); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; border-radius: var(--radius-control); }
+.chipRemove:focus-visible { outline: 2px solid var(--color-primary); }
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pad { padding: var(--space-4) var(--space-5); }

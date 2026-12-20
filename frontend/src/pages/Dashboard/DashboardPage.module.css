@@ -1,0 +1,70 @@
+.page { display: flex; flex-direction: column; gap: var(--space-5); }
+
+.welcome {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+/* Soft brand glow in the corner */
+.welcome::after {
+  content: '';
+  position: absolute;
+  top: -140px;
+  right: -100px;
+  width: 360px;
+  height: 360px;
+  border-radius: var(--radius-pill);
+  background: radial-gradient(circle, var(--color-primary-tint), transparent 70%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.welcomeText { position: relative; z-index: 1; max-width: 62ch; }
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.intro { margin-top: var(--space-3); color: var(--color-text-secondary); }
+.intro strong { color: var(--color-text); font-weight: var(--weight-medium); }
+.sample { position: relative; z-index: 1; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+.wide { grid-column: 1 / -1; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .welcome { padding: var(--space-5) var(--space-4); }
+}
+
+.school { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.schoolName { font-weight: var(--weight-medium); }
+.calendar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+.calendar li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.calendar strong { color: var(--color-text); font-weight: var(--weight-medium); }

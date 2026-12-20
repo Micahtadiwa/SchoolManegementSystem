@@ -1,0 +1,55 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+  transition: box-shadow var(--duration-base) var(--ease), transform var(--duration-base) var(--ease),
+    border-color var(--duration-base);
+}
+.card:hover { box-shadow: var(--shadow-lift); }
+.link:hover { color: var(--color-text); transform: translateY(-2px); border-color: var(--color-border-strong); }
+
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.label { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--color-text-secondary); }
+
+.icon {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 36px; height: 36px; border-radius: var(--radius-control);
+}
+.primary { background: var(--color-primary-tint); color: var(--color-primary-pressed); }
+.accent { background: var(--color-accent-tint); color: var(--color-text); }
+.success { background: var(--color-success-bg); color: var(--color-success); }
+.error { background: var(--color-error-bg); color: var(--color-error); }
+.neutral { background: var(--color-raised); color: var(--color-text); border: var(--border-width) solid var(--color-border); }
+
+.value {
+  margin-top: var(--space-2);
+  font-size: var(--stat-size);
+  font-weight: var(--stat-weight);
+  letter-spacing: var(--stat-tracking);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.note { font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+.skeleton {
+  display: block;
+  margin-top: var(--space-2);
+  width: 60%;
+  height: var(--stat-size);
+  border-radius: var(--radius-control);
+  background: linear-gradient(90deg, var(--color-track), var(--color-hover), var(--color-track));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 600px) {
+  .card { padding: var(--space-4); }
+}
